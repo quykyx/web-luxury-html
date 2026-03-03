@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXURY | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --negro-profundo: #0a0a0a;
+            --negro-tarjeta: #151515;
+            --violeta-rayo: #8A2BE2;
+            --blanco: #ffffff;
+            --gris-suave: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--negro-profundo);
+            color: var(--blanco);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            text-transform: uppercase;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background: var(--violeta-rayo);
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            background: var(--negro-profundo);
+            z-index: 1000;
+        }
+
+        .logo { 
+            font-size: 32px; 
+            font-weight: 900; 
+            letter-spacing: -1px; 
+            color: var(--blanco);
+            text-decoration: none;
+        }
+        .logo span { color: var(--violeta-rayo); }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--violeta-rayo); }
+
+  .hero {
+      height: 60vh;
+      background: linear-gradient(to right, rgba(0,0,0,0.8), transparent), 
+                  url('banner.png'); 
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 5%;
+  }
+  .hero h2 { font-size: 60px; margin: 0; line-height: 1; }
+  .hero p { color: var(--violeta-rayo); font-weight: bold; margin-top: 10px; letter-spacing: 3px; }
+
+  .contenedor-productos {
+      padding: 60px 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+  }
+
+        .producto-card {
+            background: var(--negro-tarjeta);
+            border: 1px solid #222;
+            padding-bottom: 20px;
+            transition: 0.4s;
+        }
+        .producto-card:hover { border-color: var(--violeta-rayo); transform: translateY(-5px); }
+        .producto-card img { width: 100%; filter: grayscale(20%); transition: 0.4s; }
+        .producto-card:hover img { filter: grayscale(0%); }
+
+        .info { padding: 20px; }
+        .precio { color: var(--violeta-rayo); font-size: 20px; font-weight: 900; }
+
+        .btn-buy {
+            background: transparent;
+            border: 1px solid var(--violeta-rayo);
+            color: var(--blanco);
+            padding: 12px;
+            width: 100%;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn-buy:hover { background: var(--violeta-rayo); color: white; }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0; right: -100%; 
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            background: var(--negro-profundo);
+            border-left: 2px solid var(--violeta-rayo);
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 30px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .cart-overlay.active { right: 0; }
+
+        .form-envio input, .form-envio textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #111;
+            border: 1px solid #333;
+            color: white;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        .form-envio input:focus, .form-envio textarea:focus { border-color: var(--violeta-rayo); outline: none; }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        footer {
+            background: #000;
+            padding: 60px 5%;
+            border-top: 1px solid var(--violeta-rayo);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease-out;">
+    <h1 style="color: white; font-size: 40px; font-weight: 900; letter-spacing: 15px; margin: 0;">
+        LUX<span style="color: #8A2BE2;">URY</span>
+    </h1>
+    <div style="width: 50px; height: 2px; background: #8A2BE2; margin-top: 20px; animation: expandir 1.5s infinite alternate;"></div>
+</div>
+
+<style>
+    @keyframes expandir {
+        from { width: 10px; opacity: 0.3; }
+        to { width: 100px; opacity: 1; }
+    }
+    body.loaded { overflow-y: auto; }
+    body { overflow: hidden; }
+</style>
+
+    <div class="top-bar">DROP 1 PROXIMAMENTE - ENVIOS A TODO EL PAIS</div>
+
+    <header>
+        <a href="#" class="logo">LUX<span>URY</span></a>
+        <nav>
+            <a href="#">TIENDA</a>
+			<a href="#about">¿QUÉ ES LUXURY?</a>
+			<a href="#" onclick="toggleContacto(event)">CONTACTO</a>
+            <a href="#" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="cart-overlay" id="carrito">
+        <button id="btn-cerrar-carrito" onclick="toggleCart()" style="background:none; border:1px solid var(--violeta-rayo); color:white; padding:10px; cursor:pointer; margin-bottom:20px;">← VOLVER AL SHOP</button>
+        
+        <h2 style="border-bottom: 2px solid var(--violeta-rayo); padding-bottom: 10px;">TU PEDIDO</h2>
+        
+        <div id="lista-carrito">
+            </div>
+
+        <div style="margin: 20px 0;">
+            <h3 style="display: flex; justify-content: space-between;">
+                <span>TOTAL:</span>
+                <span style="color: var(--violeta-rayo);">$<span id="total-precio">0</span></span>
+            </h3>
+        </div>
+
+        <form action="https://formspree.io/f/mykdjevy" method="POST" class="form-envio" id="checkout-form">
+            <p style="font-size: 10px; color: var(--violeta-rayo); margin-bottom: 5px;">DATOS PERSONALES</p>
+            <input type="text" name="Nombre" placeholder="Nombre Completo" required>
+            <input type="text" name="WhatsApp" placeholder="WhatsApp (Ej: +54...)" required>
+
+            <p style="font-size: 10px; color: var(--violeta-rayo); margin-top: 20px; margin-bottom: 5px;">DETALLES DE ENVÍO</p>
+            <input type="text" name="Direccion" placeholder="Dirección (Calle y Altura)" required>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" name="Provincia" placeholder="Provincia" required style="flex: 2;">
+                <input type="text" name="CP" placeholder="C.P." required style="flex: 1;">
+            </div>
+
+            <p style="font-size: 10px; color: var(--violeta-rayo); margin-top: 20px; margin-bottom: 5px;">NOTAS ADICIONALES</p>
+            <textarea name="Notas" placeholder="Ej: Timbre B, dejar en recepción..."></textarea>
+
+            <input type="hidden" name="Pedido_Detalle" id="input-pedido">
+            <input type="hidden" name="Total_Pagar" id="input-total">
+            
+            <button type="submit" class="btn-buy" style="background: var(--violeta-rayo); margin-top: 30px; font-size: 16px;">
+                FINALIZAR PEDIDO
+            </button>
+        </form>
+    </div>
+	
+	<div class="cart-overlay" id="contacto-sidebar">
+    <button onclick="toggleContacto()" style="background:none; border:1px solid var(--violeta-rayo); color:white; padding:10px; cursor:pointer; margin-bottom:20px;">← CERRAR</button>
+    
+    <h2 style="border-bottom: 2px solid var(--violeta-rayo); padding-bottom: 10px;">CONTACTANOS</h2>
+    <p style="font-size: 11px; color: var(--gris-suave); margin-bottom: 20px;">RESOLVEMOS TUS DUDAS EN MENOS DE 24HS.</p>
+
+    <form action="https://formspree.io/f/mykdjevy" method="POST" class="form-envio">
+        <input type="text" name="Nombre" placeholder="NOMBRE COMPLETO" required>
+        <input type="email" name="Email" placeholder="TU EMAIL DE CONTACTO" required>
+        <input type="text" name="Telefono" placeholder="TELÉFONO (OPCIONAL)">
+        
+        <textarea name="Mensaje" placeholder="ESCRIBE TU MENSAJE AQUÍ..." 
+            style="width: 100%; padding: 12px; margin-top: 10px; background: #111; border: 1px solid #333; color: white; min-height: 150px; font-family: 'Inter'; text-transform: uppercase;"></textarea>
+
+        <button type="submit" class="btn-buy" style="background: var(--violeta-rayo); margin-top: 30px;">
+            ENVIAR MENSAJE
+        </button>
+    </form>
+</div>
+
+    <section class="hero">
+        <h2>LUXURY <br> <span style="color: var(--violeta-rayo);">CLOTHING</span></h2>
+        <p>REDEFINIENDO EL ESTILO</p>
+    </section>
+
+    <section id="about" style="padding: 100px 5%; background-color: var(--negro-profundo); border-bottom: 1px solid #1a1a1a;">
+    <div style="max-width: 900px; margin: 0 auto;">
+        
+        <h2 style="color: var(--violeta-rayo); font-weight: 900; letter-spacing: 8px; font-size: 28px; margin-bottom: 40px; text-align: left;">
+            ¿QUÉ ES LUXURY?
+        </h2>
+
+        <div style="border-left: 2px solid var(--violeta-rayo); padding-left: 30px; text-align: left;">
+            <p style="font-size: 20px; line-height: 1.6; font-weight: 700; color: var(--blanco); margin-bottom: 25px;">
+                Nuestro código es simple: <span style="color: var(--violeta-rayo);">"ELEVATE THE STANDARD"</span>. No es una invitación, es una realidad. Cuando llevas LUXURY, dejas de ser un espectador para convertirte en el evento.
+            </p>
+            
+            <p style="font-size: 16px; line-height: 1.8; color: var(--gris-suave); text-transform: none; margin-bottom: 25px;">
+                Diseñamos para que tu presencia sea magnética e inevitable. No buscamos que encajes; buscamos que domines el espacio. Al vestir nuestras piezas, el resto se vuelve ruido de fondo. Te otorgamos esa aura de importancia que separa a los que siguen tendencias de los que las imponen. Te preparamos para el peso de todas las miradas.
+            </p>
+
+            <p style="font-size: 16px; line-height: 1.8; color: var(--gris-suave); text-transform: none; margin-bottom: 40px;">
+                Nos proyectamos como la vanguardia del diseño en Argentina, con la mira puesta en la escena global. No aceptamos términos medios.
+            </p>
+
+            <div style="background: var(--negro-tarjeta); padding: 25px; border: 1px solid #333;">
+                <p style="font-size: 13px; color: #ff4444; letter-spacing: 2px; font-weight: bold; margin: 0;">
+                    ADVERTENCIA: Si prefieres la seguridad del anonimato y te incomoda ser el centro de atención, esta marca no es para ti. LUXURY es solo para quienes están listos para sostener la mirada de todo el mundo.
+                </p>
+            </div>
+
+            <p style="margin-top: 30px; font-weight: 900; letter-spacing: 4px; color: var(--violeta-rayo); font-size: 14px;">
+                LUXURY | ELEVATE THE STANDARD
+            </p>
+        </div>
+    </div>
+</section>
+
+<div style="position: relative; width: 100%; padding-bottom: 56.25%; background: #000; overflow: hidden; border: 1px solid #1a1a1a;">
+    <video id="videoLuxury" autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
+        <source src="luxury.mp4" type="video/mp4">
+    </video>
+
+    <button onclick="toggleMute()" style="position: absolute; bottom: 20px; right: 20px; background: rgba(0,0,0,0.6); border: 1px solid var(--violeta-rayo); color: white; padding: 8px 15px; cursor: pointer; font-size: 10px; letter-spacing: 2px; z-index: 10;">
+        ACTIVAR SONIDO
+    </button>
+</div>
+
+<script>
+function toggleMute() {
+    const video = document.getElementById('videoLuxury');
+    const btn = event.target;
+    if (video.muted) {
+        video.muted = false;
+        btn.innerText = "SILENCIAR";
+    } else {
+        video.muted = true;
+        btn.innerText = "ACTIVAR SONIDO";
+    }
+}
+</script>
+        
+        <p style="color: var(--violeta-rayo); font-size: 10px; letter-spacing: 5px; margin-top: 15px; text-align: center; font-weight: bold;">
+            CORE COLLECTION LUXURY 2026
+        </p>
+    </div>
+</section>
+
+
+
+    <section class="contenedor-productos">
+        <div class="producto-card">
+            <img src="https://via.placeholder.com/400x500/151515/8A2BE2?text=Luxury+Short" alt="Hoodie">
+            <div class="info">
+                <div class="nombre-prenda">PROXIMAMENTE</div>
+                <div class="precio">$9999.000</div>
+                <button class="btn-buy" onclick="agregarAlCarrito('OVERSIZED VIOLET HOODIE', 45000)">AÑADIR AL CARRITO</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://via.placeholder.com/400x500/151515/8A2BE2?text=Luxury+Jersey" alt="Tee">
+            <div class="info">
+                <div class="nombre-prenda">PROXIMAMENTE</div>
+                <div class="precio">$9999.000</div>
+                <button class="btn-buy" onclick="agregarAlCarrito('ESSENTIAL BLACK TEE', 25000)">AÑADIR AL CARRITO</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 LUXURY CLOTHING - TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+
+    <script>
+        let carrito = [];
+        const listaCarrito = document.getElementById('lista-carrito');
+        const totalPrecioDisplay = document.getElementById('total-precio');
+        const cartCount = document.getElementById('cart-count');
+        const inputPedido = document.getElementById('input-pedido');
+        const inputTotal = document.getElementById('input-total');
+
+        function toggleCart() {
+            document.getElementById('carrito').classList.toggle('active');
+        }
+		
+		function toggleContacto(event) {
+    if(event) event.preventDefault();
+    document.getElementById('contacto-sidebar').classList.toggle('active');
+}
+
+        function agregarAlCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            actualizarCarrito();
+            if(!document.getElementById('carrito').classList.contains('active')){
+                toggleCart();
+            }
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            listaCarrito.innerHTML = '';
+            let total = 0;
+            let textoPedido = "";
+
+            carrito.forEach((item, index) => {
+                total += item.precio;
+                textoPedido += `- ${item.nombre} ($${item.precio.toLocaleString()})\n`;
+                
+                listaCarrito.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-size: 12px; font-weight: bold;">${item.nombre}</div>
+                            <div style="color: var(--violeta-rayo);">$${item.precio.toLocaleString()}</div>
+                        </div>
+                        <button onclick="eliminarDelCarrito(${index})" style="background:none; border:none; color:#ff4444; cursor:pointer; font-size:10px;">QUITAR</button>
+                    </div>
+                `;
+            });
+
+            totalPrecioDisplay.innerText = total.toLocaleString();
+            cartCount.innerText = carrito.length;
+            inputPedido.value = textoPedido;
+            inputTotal.value = "$" + total.toLocaleString();
+        }
+		
+		window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+        loader.style.opacity = '0';
+        document.body.classList.add('loaded');
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 800);
+    }, 2000);
+});
+    </script>
+</body>
+</html>
